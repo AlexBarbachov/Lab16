@@ -13,12 +13,41 @@ class Color
         int blue;
     
     public:
-        // constructor
+        // default constructor to black
+        Color()
+        {
+
+            red = 0;
+            green = 0;
+            blue = 0;
+        }
+
+
+        // full constructor
         Color(int r, int g, int b)
         {
             // setters
             setR(r);
             setB(b);
+            setG(g);
+        }
+
+
+        // partial constructor 1
+        Color(int b)
+        {
+            // setters
+            setR(0);
+            setB(b);
+            setG(0);
+        }
+
+        // partial construcotr 2
+        Color(int r, int g)
+        {
+            // setters
+            setR(r);
+            setB(0);
             setG(g);
         }
 
@@ -55,12 +84,23 @@ class Color
 
 int main() 
 {
+    // full
     Color green(0, 255, 0);
     Color black(0, 0, 0);
     Color red(255, 0, 0);
     Color blue(0, 0, 255);
     Color white(255, 255, 255);
     Color chartreuse(223, 255, 0);
+
+
+    // default
+    Color color1;
+
+    // partial
+    Color blue2(135);
+
+    // partial 2
+    Color redGreen(255, 50);
 
 
 
@@ -83,4 +123,12 @@ int main()
     cout << "Chartreuse---" << endl;
     chartreuse.print();
 
+    cout << "Default---" << endl;
+    color1.print();
+
+    cout << "Partial 1---" << endl;
+    blue2.print();
+
+    cout << "Partial 2---" << endl;
+    redGreen.print();
 }
